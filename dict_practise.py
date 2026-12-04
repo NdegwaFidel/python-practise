@@ -55,6 +55,22 @@ def update_marks(reg_no):
     else:
         print('STUDENT NOT FOUND')
 
+def delete_student(reg_no):
+    if reg_no not in students:
+        print('STUDENT DOES NOT EXIST')
+    else:
+       
+        confirm=input('DELETE SELECTED STUDENT?Y/N  ').upper()
+
+        if confirm in ('Y' ,'YES'):
+            del students[reg_no]
+            print('DELETING RECORDS...')
+            print('STUDENT DELETED SUCCESFULLY')
+        elif confirm in ('N' ,'NO'):
+            print('DELETION CANCELLED ')
+        else:
+            print('ENTER A VALID RESPONSE')
+
 
 while True:
     print('....STUDENT MANAGEMENT SYSTEM....')
@@ -62,9 +78,10 @@ while True:
     print('2. DISPLAY ALL STUDENTS')
     print('3. SEARCH FOR STUDENTS')
     print('4. UPDATE STUDENT MARKS')
-    print('5. EXIT SYSTEM')
+    print('5. DELETE STUDENT')
+    print('6. EXIT SYSTEM')
 
-    choice=input('SELECT A CHOICE 1-5: ')
+    choice=input('SELECT A CHOICE 1-6: ')
 
     if choice=='1':
         name=input('ENTER STUDENT NAME: ')
@@ -83,9 +100,9 @@ while True:
     elif choice=='4':
         update_marks(reg_no)
 
-    elif choice=='5':
+    elif choice=='6':
         print('EXITING PROGRAMME...')
         break
 
     else:
-        print('INVALID CHOICE!TRY AGAIN')
+    print('INVALID CHOICE!TRY AGAIN')
